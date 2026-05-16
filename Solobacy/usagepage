@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SoloBot Agency - Usage Analytics Dashboard</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-colors-and-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Custom sidebar background color to match images */
+    .sidebar-bg {
+      background-color: #000000;
+    }
+
+    /* Main content area background color */
+    .main-bg {
+      background-color: #0b1120;
+    }
+
+    /* Card background color */
+    .card-bg {
+      background-color: #161d2a;
+    }
+
+    /* Custom scrollbar for better appearance */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Progress bar custom colors */
+    .progress-blue { background-color: #2563eb; }
+    .progress-green { background-color: #22c55e; }
+  </style>
+</head>
+<body class="flex min-h-screen">
+<!-- BEGIN: LeftSidebar -->
+<aside class="sidebar-bg w-64 flex-shrink-0 border-r border-gray-800 flex flex-col fixed h-full z-10" data-purpose="navigation-sidebar">
+<!-- Brand/Logo Section -->
+<div class="p-8 flex flex-col items-center"><div class="w-40 h-auto mb-6">
+<img alt="SoloBot Agency Logo" class="w-full h-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ugDh-10qG0ISzZo3ByWD36wCCo-MgpCP53ayB4s5DA_57Ert9tbfybM_LFK42KvJWKuLGHWgwvFQdObj5zm8gGDIhiNhoJmEm4JsFp-MI40aN_scVaGbE8m9vVMbDa00hURJ5UZG9bujJ1w6E39uf8NO0NQOsRQfAm3mHaB6SlMGJ2UwwCdzRmMzUC91N7dS7X00sga1wVO78ZGIiY0oCHIQGWUPwBzh60l_xurNz1omfTKXouwZJujexdBgzPgvYS2uCZCC5IiW04"/>
+</div></div>
+<!-- Navigation Menu -->
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Dashboard
+      </a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        My Bots
+      </a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Automation
+      </a>
+<!-- Active Link: Usage -->
+<a class="flex items-center px-4 py-3 bg-gray-800 text-white rounded-lg transition-colors" href="#">
+<svg class="w-5 h-5 mr-3 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Usage
+      </a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Billing
+      </a>
+<a class="flex items-center px-4 py-3 text-gray-400 hover:text-white transition-colors" href="#">
+<svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Settings
+      </a>
+</nav>
+<!-- Sign Out Button -->
+<div class="p-4 border-t border-gray-800">
+<button class="flex items-center px-4 py-2 text-gray-400 hover:text-white transition-colors">
+<div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center mr-3 text-xs font-bold text-white">J</div>
+        Sign Out
+      </button>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-1 ml-64 p-8 main-bg overflow-y-auto" data-purpose="dashboard-main-area">
+<!-- Section 1: Usage Analytics Header and Cards -->
+<section class="mb-12" id="usage-analytics">
+<h1 class="text-3xl font-bold mb-8">Usage Analytics</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card: Total Runs -->
+<div class="card-bg p-6 rounded-xl border border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-bold mb-1">8,500</div>
+<div class="text-gray-400 text-sm">Total Runs This Month</div>
+</div>
+<!-- Card: Credits Used -->
+<div class="card-bg p-6 rounded-xl border border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-bold mb-1">17,000</div>
+<div class="text-gray-400 text-sm">Credits Used</div>
+</div>
+<!-- Card: Avg Daily Runs -->
+<div class="card-bg p-6 rounded-xl border border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-bold mb-1">283</div>
+<div class="text-gray-400 text-sm">Avg Daily Runs</div>
+</div>
+<!-- Card: Success Rate -->
+<div class="card-bg p-6 rounded-xl border border-gray-800">
+<div class="flex justify-between items-start mb-4">
+<svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div class="text-3xl font-bold mb-1">99.1%</div>
+<div class="text-gray-400 text-sm">Success Rate</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Top Bots by Usage (Progress Bars) -->
+<section class="mb-12" id="top-bots">
+<div class="card-bg p-8 rounded-xl border border-gray-800">
+<h2 class="text-2xl font-bold mb-8">Top Bots by Usage</h2>
+<div class="space-y-6">
+<!-- Bot Row 1 -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-gray-200">Support Response Bot</span>
+<span class="text-gray-400">2,134 runs (25%)</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2">
+<div class="progress-blue h-2 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- Bot Row 2 -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-gray-200">Lead Scraper Bot</span>
+<span class="text-gray-400">1,247 runs (15%)</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2">
+<div class="progress-blue h-2 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<!-- Bot Row 3 -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-gray-200">Email Outreach Bot</span>
+<span class="text-gray-400">892 runs (10%)</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2">
+<div class="progress-blue h-2 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Bot Row 4 -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-gray-200">Content Generator Bot</span>
+<span class="text-gray-400">634 runs (8%)</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2">
+<div class="progress-blue h-2 rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<!-- Bot Row 5 -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-gray-200">Analytics Reporter Bot</span>
+<span class="text-gray-400">567 runs (7%)</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2">
+<div class="progress-blue h-2 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: 6-Month Usage History -->
+<section class="mb-12" id="usage-history">
+<div class="card-bg p-8 rounded-xl border border-gray-800">
+<h2 class="text-2xl font-bold mb-8">6-Month Usage History</h2>
+<div class="space-y-6">
+<!-- Table-like layout for comparisons -->
+<div class="grid grid-cols-12 gap-4">
+<!-- Header (Visual spacer) -->
+<div class="col-span-1"></div>
+<div class="col-span-5 text-xs text-gray-500 uppercase tracking-wider">Bot Runs</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 text-xs text-gray-500 uppercase tracking-wider">Credits Used</div>
+<!-- Jan -->
+<div class="col-span-1 py-1 text-sm text-gray-400">Jan</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 35%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">4,200</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 35%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">8,400</span>
+</div>
+<!-- Feb -->
+<div class="col-span-1 py-1 text-sm text-gray-400">Feb</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 45%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">5,100</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 45%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">10,200</span>
+</div>
+<!-- Mar -->
+<div class="col-span-1 py-1 text-sm text-gray-400">Mar</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 42%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">4,800</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 42%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">9,600</span>
+</div>
+<!-- Apr -->
+<div class="col-span-1 py-1 text-sm text-gray-400">Apr</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 55%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">6,200</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 55%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">12,400</span>
+</div>
+<!-- May -->
+<div class="col-span-1 py-1 text-sm text-gray-400">May</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 65%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">7,100</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 65%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">14,200</span>
+</div>
+<!-- Jun -->
+<div class="col-span-1 py-1 text-sm text-gray-400">Jun</div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-blue h-full" style="width: 80%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">8,500</span>
+</div>
+<div class="col-span-1"></div>
+<div class="col-span-5 flex items-center gap-4">
+<div class="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+<div class="progress-green h-full" style="width: 80%"></div>
+</div>
+<span class="text-sm font-semibold w-12 text-right">17,000</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: 12-Month ROI Projection -->
+<section class="mb-12" id="roi-projection">
+<div class="card-bg p-8 rounded-xl border border-gray-800">
+<h2 class="text-2xl font-bold mb-10">12-Month ROI Projection</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- ROI Card: Current -->
+<div class="border border-green-500 rounded-2xl p-8 flex flex-col items-center text-center">
+<span class="text-gray-400 text-sm mb-4">Current Month</span>
+<div class="text-4xl font-bold mb-4">£12,890</div>
+<span class="text-green-500 text-xs font-bold tracking-widest">PROJECTED SAVINGS</span>
+</div>
+<!-- ROI Card: 3 Months -->
+<div class="border border-purple-600 rounded-2xl p-8 flex flex-col items-center text-center">
+<span class="text-gray-400 text-sm mb-4">3 Months</span>
+<div class="text-4xl font-bold mb-4">£38,670</div>
+<span class="text-purple-600 text-xs font-bold tracking-widest">PROJECTED SAVINGS</span>
+</div>
+<!-- ROI Card: 6 Months -->
+<div class="border border-blue-600 rounded-2xl p-8 flex flex-col items-center text-center">
+<span class="text-gray-400 text-sm mb-4">6 Months</span>
+<div class="text-4xl font-bold mb-4">£77,340</div>
+<span class="text-blue-600 text-xs font-bold tracking-widest">PROJECTED SAVINGS</span>
+</div>
+<!-- ROI Card: 12 Months -->
+<div class="border border-orange-500 rounded-2xl p-8 flex flex-col items-center text-center">
+<span class="text-gray-400 text-sm mb-4">12 Months</span>
+<div class="text-4xl font-bold mb-4">£154,680</div>
+<span class="text-orange-500 text-xs font-bold tracking-widest">PROJECTED SAVINGS</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- END: MainContent -->
+</body></html>

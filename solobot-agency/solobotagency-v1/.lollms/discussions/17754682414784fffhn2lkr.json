@@ -1,0 +1,70 @@
+{
+  "id": "17754682414784fffhn2lkr",
+  "title": "New Discussion",
+  "messages": [],
+  "timestamp": 1775468241479,
+  "groupId": null,
+  "plan": null,
+  "capabilities": {
+    "responseProfileId": "balanced",
+    "forceFullCode": false,
+    "generationFormats": {
+      "fullFile": true,
+      "partialFormat": "aider"
+    },
+    "allowedFormats": {
+      "fullFile": true,
+      "insert": true,
+      "replace": true,
+      "delete": true
+    },
+    "fileRename": true,
+    "fileDelete": true,
+    "fileSelect": true,
+    "fileReset": true,
+    "imageGen": true,
+    "enableImages": true,
+    "useImageModeForDocs": false,
+    "webSearch": false,
+    "distillWebResults": true,
+    "antiPromptInjection": true,
+    "searchInCacheFirst": true,
+    "searchSources": {
+      "google": true,
+      "arxiv": true,
+      "wikipedia": true,
+      "stackoverflow": true,
+      "youtube": true,
+      "github": false
+    },
+    "herdMode": false,
+    "herdParallelGeneration": false,
+    "herdPreAnswerCount": 3,
+    "herdPostAnswerCount": 2,
+    "herdParticipantModels": [],
+    "herdCriticEnabled": false,
+    "agentMode": false,
+    "debugMode": false,
+    "maxDebugSteps": 10,
+    "autoContextMode": false,
+    "autoSkillMode": false,
+    "contextAggression": "respect",
+    "disableProjectContext": false,
+    "gitWorkflow": false,
+    "autoApply": false,
+    "autoFix": false,
+    "autoBranch": false,
+    "maxFixRetries": 3,
+    "explainCode": true,
+    "addPedagogicalInstruction": false,
+    "forceFullCodePath": false,
+    "guiState": {
+      "agentBadge": true,
+      "debugBadge": true,
+      "autoContextBadge": true,
+      "herdBadge": true
+    }
+  },
+  "personalityId": "default_coder",
+  "importedSkills": []
+}

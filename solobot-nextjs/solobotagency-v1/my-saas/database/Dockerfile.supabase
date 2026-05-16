@@ -1,0 +1,42 @@
+###############################################################################
+# Dockerfile.supabase
+# Purpose: Migration runner + backup agent for the Supabase-managed database.
+#
+# What this image does:
+#  1. Installs psql (PostgreSQL client) and pg_dump
+#  2. On startup:
+#     a. Runs pg_dump → creates a timestamped backup in /backups (rollback folder)
+#     b. Runs all migrations (000–005) in order, logging each to _migration_log
+#     c. Exits cleanly after migrations complete
+#
+# Usage (see docker-compose.supabase.yml):
+#   docker compose -f docker-compose.supabase.yml up migrate
+###############################################################################
+
+FROM debian:bookworm-slim
+
+# ─── System dependencies ────────────────────────────────────────────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        postgresql-client \
+        curl \
+        bash \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# ─── Working directory ───────────────────────────────────────────────────────
+WORKDIR /db
+
+# ─── Copy database artefacts into the image ──────────────────────────────────
+COPY migrations/ ./migrations/
+COPY seeds/      ./seeds/
+
+# ─── Create backup output directory ──────────────────────────────────────────
+# This is mounted from the host: ./migrations/rollbacks → /backups
+# so pg_dump output is persisted on the host as rollback snapshots.
+RUN mkdir -p /backups
+
+# ─── Entrypoint script ───────────────────────────────────────────────────────
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENTRYPOINT ["docker-entrypoint.sh"]

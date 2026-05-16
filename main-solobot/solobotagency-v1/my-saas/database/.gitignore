@@ -1,0 +1,50 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+!.env.example        # always commit the example — it has NO real secrets
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Package manager files
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Database
+database/data/
+postgres_data/
+
+# Cache
+.cache/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# pg_dump backup snapshots (written to migrations/rollbacks/ by docker-entrypoint.sh)
+# These are local backup files — do NOT commit them to git.
+migrations/rollbacks/backup_*.sql
+migrations/rollbacks/backup_*.sql.gz
+

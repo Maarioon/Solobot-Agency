@@ -1,0 +1,48 @@
+version: '3.8'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LOCAL DEVELOPMENT WITH SUPABASE
+# ─────────────────────────────────────────────────────────────────────────────
+# Supabase provides a full local dev stack via its CLI. This replaces the old
+# standalone PostgreSQL + pgAdmin Docker setup.
+#
+# Prerequisites:
+#   npm install -g supabase   (or: brew install supabase/tap/supabase)
+#   Docker Desktop must be running
+#
+# Quick start:
+#   supabase init             # one-time: creates supabase/ config dir
+#   supabase start            # starts local Supabase stack (Postgres, Auth, Studio)
+#   supabase db push          # applies migrations from database/migrations/
+#
+# Local URLs after `supabase start`:
+#   Studio (DB + Auth UI): http://localhost:54323
+#   API:                   http://localhost:54321
+#   Postgres:              postgresql://postgres:postgres@localhost:54322/postgres
+#
+# Env vars for local dev (add to backend/.env.local):
+#   NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321
+#   NEXT_PUBLIC_SUPABASE_ANON_KEY=<printed by `supabase start`>
+#   SUPABASE_SERVICE_ROLE_KEY=<printed by `supabase start`>
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  # Supabase CLI local stack handles everything — no manual Postgres needed.
+  # Run: supabase start
+  #
+  # If you still want a raw Postgres container for integration tests:
+  postgres-test:
+    image: postgres:15-alpine
+    container_name: saas-postgres-test
+    profiles: ["test"]          # only starts with: docker-compose --profile test up
+    environment:
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: testdb
+    ports:
+      - "5433:5432"             # port 5433 to avoid conflict with Supabase local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

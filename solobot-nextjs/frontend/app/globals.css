@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #030712; /* Using the solobot-nextjs background */
+  --foreground: #ffffff;
+}
+
+
+/* ── Homepage styles ── */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #030712;
+  color: #ffffff;
+}
+
+.gradient-button {
+  background: linear-gradient(90deg, #8B5CF6 0%, #3B82F6 100%);
+}
+
+.card-dark {
+  background-color: #0a0f1d;
+  border: 1px solid #1e293b;
+}
+
+.text-muted {
+  color: #94a3b8;
+}
+
+.accent-green {
+  color: #10b981;
+}
+
+/* ── Dashboard / MyBots / Marketplace / Analytics styles ── */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1511px;
+  margin: 0 auto;
+}
+
+.image-block {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── Marketplace styles ── */
+.marketplace-container {
+  max-width: 1524px;
+  margin: 0 auto;
+}
+
+/* ── Analytics styles ── */
+.analytics-container {
+  max-width: 1512px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Usage page styles ── */
+.sidebar-bg  { background-color: #000000; }
+.main-bg     { background-color: #0b1120; }
+.card-bg     { background-color: #161d2a; }
+.progress-blue  { background-color: #2563eb; }
+.progress-green { background-color: #22c55e; }
+
+/* ── Billing page styles ── */
+.sidebar-width { width: 240px; }
+.main-content  { flex: 1; }
+
+/* ── Settings page CSS variables ── */
+:root {
+  --bg-sidebar: #000000;
+  --bg-main: #0a0e17;
+  --bg-card: #0f172a;
+  --bg-input: #0b1120;
+  --border-color: #1e293b;
+  --accent-blue: #2563eb;
+  --text-muted: #94a3b8;
+}
+
+/* ── Automation page scrollbar ── */
+::-webkit-scrollbar       { width: 8px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }

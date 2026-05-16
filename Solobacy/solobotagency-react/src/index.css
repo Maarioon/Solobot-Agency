@@ -1,0 +1,41 @@
+/* ─── Global base styles (from homepage <style> block) ─── */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #030712;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom utility classes used across pages */
+.gradient-button {
+  background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 100%);
+}
+
+.card-dark {
+  background-color: #0a0f1d;
+  border: 1px solid #1e293b;
+}
+
+.text-muted {
+  color: #94a3b8;
+}
+
+.accent-green {
+  color: #10b981;
+}
+
+/* ─── Dashboard page layout styles ─── */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1511px;
+  margin: 0 auto;
+}
+
+.image-block {
+  display: block;
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,5 @@
+[2026-04-06T15:28:35.786Z] [INFO] Logging initialized. Log file: /home/irom/solobotagency-v1/Frontend/solobot-agency/.lollms/lollms_vscode.log
+[2026-04-06T15:28:35.826Z] [INFO] Lollms VS Coder is now active! Locale: en. L10n Status: Using Keys (Check Cache)
+[2026-04-06T15:28:42.066Z] [INFO] LollmsAPI Initialized. BaseURL: http://localhost:9642, Backend: lollms
+[2026-04-06T15:28:42.253Z] [INFO] [getModels] Called. URL: http://localhost:9642, Force: true
+[2026-04-06T15:28:42.652Z] [ERROR] [getModels] Error: request to http://localhost:9642/v1/models failed, reason: connect ECONNREFUSED 127.0.0.1:9642

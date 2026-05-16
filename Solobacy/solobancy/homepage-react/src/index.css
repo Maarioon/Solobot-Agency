@@ -1,0 +1,24 @@
+/* Exact copy of the original <style data-purpose="base-styling"> block */
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #030712; /* Deep dark background */
+  color: #ffffff;
+}
+
+.gradient-button {
+  background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 100%);
+}
+
+.card-dark {
+  background-color: #0a0f1d;
+  border: 1px solid #1e293b;
+}
+
+.text-muted {
+  color: #94a3b8;
+}
+
+.accent-green {
+  color: #10b981;
+}

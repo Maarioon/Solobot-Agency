@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# docker-compose.supabase.yml
+#
+# Runs the Supabase migration runner against your HOSTED Supabase project.
+# Does NOT spin up a local Postgres — connects to the real Supabase cloud DB.
+#
+# Usage:
+#   docker compose -f docker-compose.supabase.yml up migrate
+#   docker compose -f docker-compose.supabase.yml up migrate seed   (+ seed)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # migrate — runs pg_dump backup then all pending SQL migrations
+  # ──────────────────────────────────────────────────────────────────────────
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.supabase
+    container_name: saas-supabase-migrate
+    environment:
+      # Direct connection string to your Supabase PostgreSQL instance.
+      # Format: postgresql://postgres.<ref>:<password>@<host>:5432/postgres
+      SUPABASE_DB_URL: ${SUPABASE_DB_URL}
+
+      # Supabase API keys (available to scripts if needed)
+      NEXT_PUBLIC_SUPABASE_URL:    ${NEXT_PUBLIC_SUPABASE_URL}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY:   ${SUPABASE_SERVICE_ROLE_KEY}
+    volumes:
+      # Backups land in migrations/rollbacks/ on the HOST so they persist
+      - ./migrations/rollbacks:/backups
+    restart: "no"       # Run once and exit — not a long-running service
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # seed — optional: loads development seed data AFTER migrations complete
+  # ──────────────────────────────────────────────────────────────────────────
+  seed:
+    build:
+      context: .
+      dockerfile: Dockerfile.supabase
+    container_name: saas-supabase-seed
+    environment:
+      SUPABASE_DB_URL: ${SUPABASE_DB_URL}
+    volumes:
+      - ./migrations/rollbacks:/backups
+      - ./seeds:/db/seeds
+    depends_on:
+      - migrate
+    restart: "no"
+    # Override entrypoint — just run the seed SQL directly
+    entrypoint: >
+      bash -c "
+        echo '🌱 Seeding database...' &&
+        psql \"$$SUPABASE_DB_URL\" -f /db/seeds/001_initial_seed.sql &&
+        echo '✅ Seed complete.'
+      "

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirm Logout - Pause Workforce</title>
+<!-- BEGIN: Tailwind CSS Integration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'modal-bg': '#1a1f26',
+            'overlay-bg': '#333333',
+            'logout-red': '#e53e3e',
+            'btn-hover-red': '#c53030',
+            'cancel-border': '#2d3748',
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Tailwind CSS Integration -->
+<style data-purpose="custom-layout">
+    /* Ensuring the background takes full viewport height and width */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #333333; /* Dark gray background matching image */
+    }
+
+    /* Subtle glow for the logout icon container */
+    .icon-container {
+      background-color: rgba(229, 62, 62, 0.1);
+      box-shadow: 0 0 20px rgba(229, 62, 62, 0.05);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+<!-- BEGIN: Logout Modal Container -->
+<main class="w-full max-w-md mx-4 p-8 rounded-xl shadow-2xl bg-modal-bg flex flex-col items-center text-center" data-purpose="logout-confirmation-card" id="logout-modal">
+<!-- BEGIN: Logout Icon Section -->
+<section class="mb-6" data-purpose="icon-section">
+<div class="icon-container w-20 h-20 rounded-full flex items-center justify-center border-2 border-logout-red/20">
+<!-- SVG Logout Icon (Arrow pointing right out of a door) -->
+<svg class="w-10 h-10 text-logout-red" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</section>
+<!-- END: Logout Icon Section -->
+<!-- BEGIN: Text Content -->
+<header class="mb-10" data-purpose="modal-header">
+<h1 class="text-white text-2xl font-bold mb-3">
+        Pause your workforce?
+      </h1>
+<p class="text-gray-400 text-base">
+        Active bots will continue running in the background.
+      </p>
+</header>
+<!-- END: Text Content -->
+<!-- BEGIN: Action Buttons -->
+<footer class="w-full flex flex-row gap-4" data-purpose="modal-actions">
+<!-- Cancel Button -->
+<button class="flex-1 py-3 px-6 rounded-lg text-white font-semibold border border-cancel-border bg-transparent hover:bg-white/5 transition-colors duration-200" data-purpose="cancel-button" type="button">
+        Cancel
+      </button>
+<!-- Confirm Logout Button -->
+<button class="flex-1 py-3 px-6 rounded-lg bg-logout-red text-white font-semibold hover:bg-btn-hover-red transition-colors duration-200" data-purpose="confirm-button" type="button">
+        Confirm Logout
+      </button>
+</footer>
+<!-- END: Action Buttons -->
+</main>
+<!-- END: Logout Modal Container -->
+<!-- BEGIN: Interactive Logic -->
+<script data-purpose="event-handlers">
+    // Simple script to handle button clicks for demonstration
+    document.querySelector('[data-purpose="cancel-button"]').addEventListener('click', () => {
+      console.log('Logout cancelled');
+      // In a real app, this would close the modal
+    });
+
+    document.querySelector('[data-purpose="confirm-button"]').addEventListener('click', () => {
+      console.log('Logout confirmed');
+      // In a real app, this would trigger the logout sequence
+    });
+  </script>
+<!-- END: Interactive Logic -->
+</body></html>
